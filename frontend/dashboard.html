@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager - Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1 class="header__title">Task Manager</h1>
+    <button id="logout-btn" class="btn btn--outline">Logout</button>
+  </header>
+
+  <main class="main">
+    <section class="section" aria-labelledby="form-heading">
+      <h2 id="form-heading" class="section__title">New Task</h2>
+      <form id="task-form" novalidate>
+        <input type="hidden" id="task-id" value="" />
+        <div class="form-group">
+          <label for="task-title">Title *</label>
+          <input type="text" id="task-title" placeholder="Task title" required maxlength="200" />
+        </div>
+        <div class="form-group">
+          <label for="task-description">Description</label>
+          <textarea id="task-description" placeholder="Optional description…" rows="3" maxlength="2000"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="task-status">Status</label>
+          <select id="task-status">
+            <option value="pending">Pending</option>
+            <option value="in-progress">In Progress</option>
+            <option value="done">Done</option>
+          </select>
+        </div>
+        <div class="form-actions">
+          <button type="submit" id="task-submit-btn" class="btn btn--primary">Add Task</button>
+          <button type="button" id="task-cancel-btn" class="btn btn--outline" hidden>Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <div id="message" class="message" role="alert" aria-live="polite"></div>
+
+    <section class="section" aria-labelledby="tasks-heading">
+      <h2 id="tasks-heading" class="section__title">My Tasks</h2>
+      <div id="task-list" class="task-list"></div>
+    </section>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

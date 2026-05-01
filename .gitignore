@@ -1,0 +1,30 @@
+# Dependencies
+node_modules/
+backend/node_modules/
+
+# Environment variables — NEVER commit real secrets
+.env
+backend/.env
+
+# Logs
+*.log
+npm-debug.log*
+logs/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Jest / coverage
+coverage/
+backend/.jest-cache/
+
+# Docker volumes
+mongo_data/
+
+# Kiro IDE specs (not needed in repo)
+.kiro/
